@@ -1,4 +1,4 @@
-# COMP 371 — Dynamic Arrays & OOP Geometry in C++
+# Dynamic Arrays & OOP Geometry in C++
 
 A two-part C++ project: manual heap memory management with a dynamic array, and an object-oriented `Point`/`Triangle` geometry system with a menu-driven console app.
 
