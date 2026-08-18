@@ -1,4 +1,4 @@
-Dynamic Arrays & OOP Geometry in C++
+# COMP 371 — Dynamic Arrays & OOP Geometry in C++
 
 A two-part C++ project: manual heap memory management with a dynamic array, and an object-oriented `Point`/`Triangle` geometry system with a menu-driven console app.
 
@@ -7,7 +7,7 @@ A two-part C++ project: manual heap memory management with a dynamic array, and 
 
 ## Overview
 
-This project was built for COMP 371 (Computer Graphics) to practice core C++ fundamentals ahead of OpenGL work: raw pointers, manual memory allocation with `new`/`delete`, and object-oriented design with encapsulation and destructors. Part 1 implements a dynamic integer array from scratch — allocate, initialize, print, and deallocate. Part 2 builds a small 3D geometry system: a `Point` class with axis-based translation, and a `Triangle` class that owns three `Point`s by pointer, computes area via the cross product, and exposes its functionality through an interactive console menu.
+This project explores core C++ fundamentals: raw pointers, manual memory allocation with `new`/`delete`, and object-oriented design with encapsulation and destructors. Part 1 implements a dynamic integer array from scratch — allocate, initialize, print, and deallocate. Part 2 builds a small 3D geometry system: a `Point` class with axis-based translation, and a `Triangle` class that owns three `Point`s by pointer, computes area via the cross product, and exposes its functionality through an interactive console menu.
 
 ## Features
 
@@ -54,8 +54,8 @@ Vertex 3: (0, 0, 1)
 ### Clone
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Zniniz/Dynamic-Arrays-OOP-Geometry.git
+cd Dynamic-Arrays-OOP-Geometry
 ```
 
 ### Build
@@ -110,4 +110,10 @@ Launches an interactive menu:
 ├── driver.cpp        # Part 2: interactive menu-driven driver (contains main)
 └── README.md
 ```
+
+## Design Notes
+
+- **Ownership model:** `Triangle` takes ownership of its three `Point*` vertices upon construction and deletes them in its destructor, so every `new` has exactly one matching `delete`.
+- **Copy safety:** Because `Triangle` manages heap-allocated `Point`s, its copy constructor and copy assignment operator are explicitly deleted (`= delete`) to prevent two `Triangle`s from double-freeing the same `Point`s.
+- **Validation-first translation:** Both `Point::translate` and `Triangle::translate` validate the axis *before* mutating any state, so an invalid axis leaves the object completely unchanged rather than partially updated.
 
